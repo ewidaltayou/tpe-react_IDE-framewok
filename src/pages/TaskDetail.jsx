@@ -1,37 +1,87 @@
 import { useParams, Link } from "react-router-dom";
+import Navbar from "../components/Navbar";
 
 function TaskDetail() {
-
   const { id } = useParams();
 
-  const tasks = JSON.parse(
-    localStorage.getItem("taskflow_data")
-  ) || [];
+  const storedTasks = localStorage.getItem("taskflow_data");
 
-  const task = tasks.find(
-    (t) => t.id === Number(id)
-  );
+  const tasks = storedTasks ? JSON.parse(storedTasks) : [];
 
-  if (!task) {
-    return <h2>Tâche introuvable</h2>;
+  const task = tasks.find((t) => String(t.id) === String(id));
+
+  if (!tasks.length) {
+    return (
+      <>
+        <Navbar />
+        <div className="container">
+          <div className="detail-card">
+            <h2>⚠ Aucune tâche disponible</h2>
+            <Link to="/" className="back-btn">
+              Retour
+            </Link>
+          </div>
+        </div>
+      </>
+    );
   }
 
+  if (!task) {
+    return (
+      <>
+        <Navbar />
+        <div className="container">
+          <div className="detail-card">
+            <h2>❌ Tâche introuvable</h2>
+            <p>ID demandé : {id}</p>
+
+            <Link to="/" className="back-btn">
+              Retour
+            </Link>
+          </div>
+        </div>
+      </>
+    );
+  }
+
+  const getStatusClass = () => {
+    if (task.statut === "A faire") return "afaire";
+    if (task.statut === "En cours") return "encours";
+    if (task.statut === "Termine") return "termine";
+    return "";
+  };
+
   return (
-    <div>
-      <h1>Détail de la tâche</h1>
+    <>
+      <Navbar />
 
-      <h2>{task.titre}</h2>
+      <div className="container">
+        <div className="detail-card">
 
-      <p>{task.description}</p>
+          <div className="detail-header">
+            <h1>{task.titre}</h1>
 
-      <strong>{task.statut}</strong>
+            <span className={`status ${getStatusClass()}`}>
+              {task.statut}
+            </span>
+          </div>
 
-      <br /><br />
+          <div className="detail-body">
+            <h3>Description</h3>
+            <p>{task.description}</p>
+          </div>
 
-      <Link to="/">
-        Retour
-      </Link>
-    </div>
+          <div className="detail-footer">
+            <p><strong>ID :</strong> {task.id}</p>
+          </div>
+
+          <Link to="/" className="back-btn">
+            ⬅ Retour au dashboard
+          </Link>
+
+        </div>
+      </div>
+    </>
   );
 }
 

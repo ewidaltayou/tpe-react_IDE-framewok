@@ -1,42 +1,29 @@
-import { useEffect, useState } from "react";
-
+import Navbar from "../components/Navbar";
 import TaskCard from "../components/TaskCard";
 import TaskForm from "../components/TaskForm";
+import useLocalStorage from "../hooks/useLocalStorage";
 
 function Dashboard() {
+  const [tasks, setTasks] = useLocalStorage("taskflow_data", []);
 
-  const [tasks, setTasks] = useState(() => {
-    const data = localStorage.getItem("taskflow_data");
-
-    return data ? JSON.parse(data) : [];
-  });
-
-  useEffect(() => {
-    localStorage.setItem(
-      "taskflow_data",
-      JSON.stringify(tasks)
-    );
-  }, [tasks]);
-
-  const handleAddTask = (nouvelleTache) => {
-    setTasks([...tasks, nouvelleTache]);
+  const addTask = (task) => {
+    setTasks([...tasks, task]);
   };
 
   return (
-    <div>
-      <h1>TaskFlow</h1>
+    <>
+      <Navbar />
 
-      <TaskForm onAddTask={handleAddTask} />
+      <div className="container">
+        <TaskForm onAddTask={addTask} />
 
-      <hr />
-
-      {tasks.map((task) => (
-        <TaskCard
-          key={task.id}
-          task={task}
-        />
-      ))}
-    </div>
+        <div className="task-grid">
+          {tasks.map((task) => (
+            <TaskCard key={task.id} task={task} />
+          ))}
+        </div>
+      </div>
+    </>
   );
 }
 

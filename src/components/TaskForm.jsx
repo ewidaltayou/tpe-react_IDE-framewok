@@ -8,14 +8,16 @@ function TaskForm({ onAddTask }) {
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    const nouvelleTache = {
+    if (!titre || !description) return;
+
+    const task = {
       id: Date.now(),
       titre,
       description,
       statut,
     };
 
-    onAddTask(nouvelleTache);
+    onAddTask(task);
 
     setTitre("");
     setDescription("");
@@ -23,39 +25,34 @@ function TaskForm({ onAddTask }) {
   };
 
   return (
-    <form onSubmit={handleSubmit}>
-      <input
-        type="text"
-        placeholder="Titre"
-        value={titre}
-        onChange={(e) => setTitre(e.target.value)}
-      />
+    <div className="form-container">
+      <h2>Ajouter une tâche</h2>
 
-      <br /><br />
+      <form onSubmit={handleSubmit}>
+        <input
+          value={titre}
+          onChange={(e) => setTitre(e.target.value)}
+          placeholder="Titre"
+        />
 
-      <textarea
-        placeholder="Description"
-        value={description}
-        onChange={(e) => setDescription(e.target.value)}
-      />
+        <textarea
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+          placeholder="Description"
+        />
 
-      <br /><br />
+        <select
+          value={statut}
+          onChange={(e) => setStatut(e.target.value)}
+        >
+          <option>A faire</option>
+          <option>En cours</option>
+          <option>Termine</option>
+        </select>
 
-      <select
-        value={statut}
-        onChange={(e) => setStatut(e.target.value)}
-      >
-        <option>A faire</option>
-        <option>En cours</option>
-        <option>Termine</option>
-      </select>
-
-      <br /><br />
-
-      <button type="submit">
-        Ajouter
-      </button>
-    </form>
+        <button>Ajouter</button>
+      </form>
+    </div>
   );
 }
 
