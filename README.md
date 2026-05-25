@@ -1,16 +1,83 @@
-# React + Vite
+# TaskFlow — Gestionnaire de tâches
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Description du projet
 
-Currently, two official plugins are available:
+TaskFlow est une application web développée avec React permettant la gestion de tâches d’équipe.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+L’application fonctionne en mode Single Page Application (SPA) et permet :
 
-## React Compiler
+- l’ajout de tâches
+- la consultation de la liste des tâches
+- la visualisation du détail d’une tâche
+- la navigation sans rechargement de page
+- la sauvegarde des données localement dans le navigateur
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## Technologies utilisées
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- React (JavaScript)
+- Vite
+- React Router DOM
+- LocalStorage (stockage navigateur)
+
+---
+
+## Structure du projet
+
+src/
+│
+├── components/   (composants réutilisables)
+├── pages/        (pages principales de l’application)
+├── hooks/        (hook personnalisé useLocalStorage)
+├── styles/       (feuille de style globale)
+
+---
+
+## Installation du projet
+
+### 1. Installer les dépendances
+
+npm install
+
+### 2. Lancer le projet en mode développement
+
+npm run dev
+
+---
+
+## Fonctionnalités
+
+### Gestion des tâches
+- Création d’une tâche avec titre, description et statut
+- Affichage des tâches sous forme de cartes
+- Gestion des statuts : A faire, En cours, Terminé
+
+### Interface utilisateur
+- Interface responsive
+- Mise en page structurée en composants
+- Navigation fluide entre les pages
+
+### Navigation
+- Page principale : Dashboard (/)
+- Page de détail : TaskDetail (/task/:id)
+- Navigation sans rechargement (SPA)
+
+### Persistance des données
+- Stockage des tâches dans le localStorage
+- Conservation des données après rechargement de la page
+
+---
+
+## Objectif pédagogique
+
+Ce projet a été réalisé dans le cadre d’un travail pratique de développement front-end avec React.
+
+Il vise à évaluer les compétences suivantes :
+
+- création de composants React
+- gestion de l’état avec useState
+- gestion des effets avec useEffect
+- mise en place du routage avec React Router
+- manipulation du localStorage
+- structuration d’une application SPA
